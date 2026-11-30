@@ -1,0 +1,71 @@
+rules_version = '2';
+
+// Deploy after creating the Firestore database:
+//   firebase deploy --only firestore:rules --project origame-84934
+// Or paste into Firebase Console → Firestore → Rules → Publish.
+//
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Catálogo de tutoriales: lectura para usuarios con sesión.
+    // La escritura se hace desde la Console (o Admin SDK), no desde la app.
+    match /tutorials/{tutorialId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+
+    // Username profile only — Auth stores credentials; never write passwords.
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+
+      // Profile create on sign-up (no goals yet). createdAt must be a timestamp;
+      // prefer FieldValue.serverTimestamp() so it matches request.time.
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly([
+          'username',
+          'usernameNormalized',
+          'createdAt'
+        ])
+        && request.resource.data.username is string
+        && request.resource.data.usernameNormalized is string
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.createdAt == request.time
+        && !('password' in request.resource.data)
+        && !('passwordHash' in request.resource.data);
+
+      // Users can update their onboarding goals and tutorial interests only.
+      allow update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly([
+              'goals',
+              'goalsUpdatedAt',
+              'interests',
+              'interestsUpdatedAt'
+            ])
+        && (!request.resource.data.diff(resource.data).affectedKeys()
+                .hasAny(['goals', 'goalsUpdatedAt'])
+            || (request.resource.data.goals is list
+                && request.resource.data.goalsUpdatedAt == request.time))
+        && (!request.resource.data.diff(resource.data).affectedKeys()
+                .hasAny(['interests', 'interestsUpdatedAt'])
+            || (request.resource.data.interests is list
+                && request.resource.data.interests.size() <= 8
+                && request.resource.data.interestsUpdatedAt == request.time
+                && request.resource.data.interests.hasOnly([
+                  'dinosaurs',
+                  'animals',
+                  'structures',
+                  'objects',
+                  'flowers',
+                  'video_games',
+                  'sports',
+                  'airplanes'
+                ])))
+        && !('password' in request.resource.data)
+        && !('passwordHash' in request.resource.data);
+
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "origame-84934",
+          "appId": "1:943916051922:android:825f0fbfbcb8f2c7d56c0b",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "origame-84934",
+          "configurations": {
+            "android": "1:943916051922:android:825f0fbfbcb8f2c7d56c0b"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}

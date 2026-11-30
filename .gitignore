@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Builds
+dist/
+build/
+*.apk
+*.aar
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+coverage/
+
+# Environment
+.env
+.env.local
+
+# Firebase / Google — nunca subir cuentas de servicio
+*-firebase-adminsdk-*.json
+*serviceAccount*.json
+**/secrets/
+scripts/credentials/
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,40 @@
+name: origame
+description: OriGame — guía sencilla para aprender origami (TFG DAM).
+publish_to: 'none'
+version: 1.0.1+2
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  cloud_firestore: ^7.1.0
+  firebase_auth: ^7.0.1
+  firebase_core: ^5.1.0
+  flutter:
+    sdk: flutter
+  http: ^1.2.2
+  path_provider: ^2.1.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_launcher_icons: ^0.14.4
+  flutter_lints: ^6.0.0
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/images/Logo.png
+  # Rojo del círculo del logo (assets/images/Logo.png).
+  adaptive_icon_background: "#E05444"
+  adaptive_icon_foreground: assets/images/Logo.png
+  # Padding hacia la zona segura del adaptive icon (~66%) para que
+  # alas/cola del pájaro no queden pegadas al borde de la máscara.
+  adaptive_icon_foreground_inset: 18
+
+flutter:
+  assets:
+    - assets/images/Logo.png
+    # Fotos de tutoriales: assets/images/tutorials/{id}.png
+    - assets/images/tutorials/
+  uses-material-design: true
